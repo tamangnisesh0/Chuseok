@@ -1,0 +1,364 @@
+/* ==========================================================================
+   Featured Documentary Cinema Stage — Fits Comfortably on Desktop Viewports
+   ========================================================================== */
+
+.doc-section {
+  background-color: var(--bg-charcoal);
+  border-top: 1px solid rgba(245, 243, 239, 0.08);
+}
+
+.doc-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: end;
+  margin-bottom: clamp(1.25rem, 2.2vw, 1.75rem);
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.doc-header__title {
+  margin-top: 0.5rem;
+  color: var(--bg-ivory);
+}
+
+.doc-header__subtitle {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-light-secondary);
+}
+
+.doc-header__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #C7A687;
+}
+
+/* Centered 820px Cinema Frame (820x461px 16:9 — Comfortable on 720p–1080p Screens) */
+.doc-stage {
+  max-width: 820px;
+  margin-inline: auto;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-obsidian);
+  overflow: hidden;
+}
+
+.doc-player-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #090908;
+  overflow: hidden;
+}
+
+.doc-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #090908;
+}
+
+/* Cinema Play Trigger Cleared Above Native Controls */
+.doc-poster-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 58px;
+  z-index: 2;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0 1rem 0.7rem;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 16, 0.02) 0%,
+    rgba(17, 17, 16, 0.05) 68%,
+    rgba(17, 17, 16, 0.45) 100%
+  );
+  transition: background-color var(--transition-base);
+}
+
+.doc-poster-overlay:hover {
+  background-color: rgba(17, 17, 16, 0.16);
+}
+
+.doc-play-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 243, 239, 0.85);
+  background-color: rgba(23, 23, 23, 0.78);
+  color: var(--bg-ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.doc-play-circle svg {
+  width: 15px;
+  height: 15px;
+}
+
+.doc-poster-overlay:hover .doc-play-circle {
+  background-color: var(--accent-brown);
+  border-color: var(--accent-brown);
+}
+
+.doc-play-caption {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bg-ivory);
+  background-color: rgba(17, 17, 16, 0.78);
+  padding: 0.52rem 0.95rem;
+  border: 1px solid rgba(245, 243, 239, 0.28);
+  align-self: flex-end;
+  margin-bottom: 0.1rem;
+}
+
+.doc-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  gap: 0.5rem;
+  background-color: var(--bg-charcoal-elevated);
+  color: var(--bg-ivory);
+}
+
+.doc-fallback__title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--bg-ivory);
+}
+
+.doc-fallback__hint {
+  max-width: 48ch;
+  font-size: 0.88rem;
+  color: var(--ink-light-secondary);
+}
+
+.doc-fallback__hint code {
+  color: #D7C2AA;
+  font-family: monospace;
+}
+
+/* Compact Metadata Below Video */
+.doc-meta-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.25rem;
+  align-items: start;
+  padding: 1.15rem 1.4rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.doc-meta-bar__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.doc-badge {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bg-charcoal);
+  background-color: #D7C2AA;
+  padding: 0.22rem 0.55rem;
+}
+
+.doc-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-label);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--ink-light-secondary);
+}
+
+.doc-meta-bar__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.25;
+  color: var(--bg-ivory);
+}
+
+.doc-meta-bar__desc {
+  margin-top: 0.45rem;
+  max-width: 62ch;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--ink-light-secondary);
+}
+
+.doc-meta-bar__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 138px;
+}
+
+.doc-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.56rem 0.95rem;
+  font-family: var(--font-label);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  border: 1px solid var(--bg-ivory);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.doc-action-btn:hover {
+  background-color: #D7C2AA;
+  border-color: #D7C2AA;
+}
+
+.doc-action-btn--ghost {
+  background-color: transparent;
+  color: var(--bg-ivory);
+  border-color: var(--border-light-strong);
+}
+
+.doc-action-btn--ghost:hover {
+  background-color: var(--bg-ivory);
+  color: var(--ink-primary);
+  border-color: var(--bg-ivory);
+}
+
+/* Interactive Documentary Chapters Strip */
+.doc-chapters {
+  border-top: 1px solid var(--border-light);
+  padding: 0.9rem 1.4rem 1.1rem;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.doc-chapters__label {
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-light-muted);
+  margin-bottom: 0.6rem;
+}
+
+.doc-chapters__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.doc-chapter-item {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid rgba(245, 243, 239, 0.12);
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.doc-chapter-item:hover,
+.doc-chapter-item--active {
+  border-color: #C7A687;
+  background-color: rgba(199, 166, 135, 0.12);
+}
+
+.doc-chapter-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #C7A687;
+}
+
+.doc-chapter-item__time {
+  color: var(--ink-light-muted);
+}
+
+.doc-chapter-item__title {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  line-height: 1.28;
+  color: var(--bg-ivory);
+}
+
+@media (max-width: 900px) {
+  .doc-chapters__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .doc-header {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .doc-meta-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-meta-bar__controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .doc-chapters__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .doc-poster-overlay {
+    bottom: 48px;
+    padding: 0 0.75rem 0.45rem;
+  }
+
+  .doc-play-circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .doc-play-caption {
+    font-size: 0.58rem;
+    padding: 0.42rem 0.75rem;
+  }
+}

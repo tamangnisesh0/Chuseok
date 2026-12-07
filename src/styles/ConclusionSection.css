@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Closing Editorial Banner — A Tradition That Continues
+   ========================================================================== */
+
+.conclusion-section {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+  color: var(--bg-ivory);
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+.conclusion-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.conclusion-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.conclusion-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(17, 17, 16, 0.72) 0%,
+    rgba(17, 17, 16, 0.62) 50%,
+    rgba(17, 17, 16, 0.84) 100%
+  );
+}
+
+.conclusion-inner {
+  position: relative;
+  z-index: 3;
+}
+
+.conclusion-content {
+  max-width: 620px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.conclusion-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.conclusion-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.6vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--bg-ivory);
+}
+
+.conclusion-statement {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.48;
+  color: #EDE1D2;
+  max-width: 46ch;
+}
+
+.conclusion-essay {
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+  line-height: 1.66;
+  color: rgba(245, 243, 239, 0.84);
+  max-width: 56ch;
+}
+
+.conclusion-actions {
+  margin-top: 1.5rem;
+}
+
+.conclusion-top-btn:hover svg {
+  transform: translateY(-3px);
+}

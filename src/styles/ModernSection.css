@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Chapter 08 — Modern Chuseok (Traditional vs. Modern & Gift Culture)
+   ========================================================================== */
+
+.comparison-ledger {
+  border-top: 2px solid var(--ink-primary);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.comparison-ledger__head {
+  display: grid;
+  grid-template-columns: 0.72fr 1.14fr 1.14fr;
+  gap: 1.5rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-brown-deep);
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 0.72fr 1.14fr 1.14fr;
+  gap: 1.5rem;
+  padding-block: clamp(0.95rem, 1.6vw, 1.3rem);
+  border-bottom: 1px solid var(--border-hairline);
+  align-items: start;
+}
+
+.comparison-row:last-child {
+  border-bottom: none;
+}
+
+.comparison-row__topic {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.comparison-row__num {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--accent-brown);
+}
+
+.comparison-row__topic h3 {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  line-height: 1.28;
+  color: var(--ink-primary);
+}
+
+.comparison-row__mobile-label {
+  display: none;
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brown-deep);
+  margin-bottom: 0.25rem;
+}
+
+.comparison-row__col p {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.comparison-row__col--modern p {
+  color: var(--ink-primary);
+}
+
+/* Gift-Giving Spread */
+.gifts-spread {
+  margin-top: clamp(2rem, 3.5vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  align-items: center;
+}
+
+.gifts-spread__title {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.75vw, 1.6rem);
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.gifts-spread__paragraphs {
+  margin-top: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.gifts-spread__paragraphs p {
+  font-size: 0.9375rem;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+.gifts-givers {
+  margin-top: 1.2rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-hairline);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.gifts-giver {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gifts-giver__label {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-brown-deep);
+}
+
+.gifts-giver__detail {
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.gifts-spread__frame {
+  aspect-ratio: 16 / 10;
+  max-height: 310px;
+}
+
+@media (max-width: 920px) {
+  .comparison-ledger__head {
+    display: none;
+  }
+
+  .comparison-row {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+
+  .comparison-row__mobile-label {
+    display: block;
+  }
+
+  .gifts-spread {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .gifts-givers {
+    grid-template-columns: 1fr;
+  }
+}

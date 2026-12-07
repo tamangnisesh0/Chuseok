@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Chapter 03 — Chuseok Traditions (Charye, Seongmyo, Family Gatherings)
+   ========================================================================== */
+
+.traditions-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 2.8vw, 2.5rem);
+}
+
+.tradition-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.2vw, 2.75rem);
+  align-items: center;
+  padding-top: clamp(1.6rem, 2.6vw, 2.25rem);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.tradition-spread:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.tradition-spread--reversed {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.tradition-spread--reversed .tradition-spread__media {
+  order: 2;
+}
+
+.tradition-spread--reversed .tradition-spread__content {
+  order: 1;
+}
+
+.tradition-spread__frame {
+  aspect-ratio: 16 / 10;
+  max-height: 310px;
+}
+
+.tradition-spread__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-bottom: 0.45rem;
+}
+
+.tradition-spread__index {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--accent-brown-deep);
+}
+
+.tradition-spread__hangul {
+  font-family: var(--font-kr);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.tradition-spread__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 1.7vw, 1.55rem);
+  line-height: 1.2;
+  color: var(--ink-primary);
+}
+
+.tradition-spread__lead {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.62;
+  color: var(--ink-primary);
+}
+
+.tradition-spread__paragraphs {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tradition-spread__paragraphs p {
+  font-size: 0.9375rem;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+.tradition-spread__highlights {
+  list-style: none;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tradition-spread__highlights li {
+  position: relative;
+  padding-left: 1rem;
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.tradition-spread__highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 1px;
+  background-color: var(--accent-brown);
+}
+
+@media (max-width: 920px) {
+  .tradition-spread,
+  .tradition-spread--reversed {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .tradition-spread--reversed .tradition-spread__media,
+  .tradition-spread--reversed .tradition-spread__content {
+    order: initial;
+  }
+}

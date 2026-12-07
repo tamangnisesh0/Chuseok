@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Chapter 07 — Regional Traditions & Folk Games
+   ========================================================================== */
+
+.culture-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 2.8vw, 2.5rem);
+}
+
+.culture-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3.2vw, 2.75rem);
+  align-items: center;
+  padding-top: clamp(1.6rem, 2.6vw, 2.25rem);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.culture-item:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.culture-item--lead,
+.culture-item--reversed {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.culture-item--reversed .culture-item__media {
+  order: 2;
+}
+
+.culture-item--reversed .culture-item__body {
+  order: 1;
+}
+
+.culture-item__frame-lead,
+.culture-item__frame {
+  aspect-ratio: 16 / 10;
+  max-height: 310px;
+}
+
+.culture-item__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.45rem;
+}
+
+.culture-item__index {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--accent-brown-deep);
+}
+
+.culture-item__category {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.culture-item__heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.culture-item__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.75vw, 1.6rem);
+  line-height: 1.18;
+  color: var(--ink-primary);
+}
+
+.culture-item__korean {
+  font-family: var(--font-kr);
+  font-size: 0.92rem;
+  color: var(--accent-brown);
+}
+
+.culture-item__paragraphs {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.culture-item__paragraphs p {
+  font-size: 0.9375rem;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+/* Pungmulnori 5 Instruments Panel */
+.instruments-panel {
+  margin-top: 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.instruments-panel__label {
+  font-family: var(--font-label);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-brown-deep);
+  margin-bottom: 0.65rem;
+}
+
+.instruments-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 0.5rem;
+}
+
+.instrument-entry {
+  padding: 0.6rem 0.58rem;
+  background-color: var(--bg-ivory);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.instrument-entry__kr {
+  font-family: var(--font-kr);
+  font-size: 0.8rem;
+  color: var(--accent-brown-deep);
+}
+
+.instrument-entry__name {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.instrument-entry__role {
+  font-family: var(--font-label);
+  font-size: 0.64rem;
+  line-height: 1.3;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 920px) {
+  .culture-item,
+  .culture-item--lead,
+  .culture-item--reversed {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .culture-item--reversed .culture-item__media,
+  .culture-item--reversed .culture-item__body {
+    order: initial;
+  }
+}
